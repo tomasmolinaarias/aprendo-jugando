@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e4f3fb">
+<title>Aprendo jugando · Circuito de motricidad gruesa</title>
+<meta name="description" content="Cápsula audiovisual, infografía y cuadernillo del proyecto de Aprendizaje y Servicio para la Sala Cuna y Jardín Infantil Semillitas de Amor, Lo Prado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 5L30.2 16.5 43 18.8 34 28.2 35.8 41.2 24 35.5 12.2 41.2 14 28.2 5 18.8 17.8 16.5Z' fill='%23ffcb2f' stroke='%23e2a000' stroke-width='3.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno y claro, para el equipo educativo de una sala cuna; frases cortas.
+   IDEA: la página es el cuadernillo impreso: una portada celeste y hojas con marco pastel.
+   PICTURE: la escena de la portada (sol y tren con niños) y la escena del túnel para el video.
+   COLOUR and TYPE: celeste de portada, marcos rosa, amarillo y verde, rojo del túnel; Pacifico + Nunito.
+   LAYOUT: pila de hojas centradas; en pantallas anchas, texto y material lado a lado.
+   MOTION: entradas suaves al hacer scroll, micro-interacciones en botones y estrellas; todo se apaga con prefers-reduced-motion. */
+:root{color-scheme:light dark;--bg:#fff;--ink:#1f2433;--muted:#4a5266;--sky:#e5f3fc;--pink:#ffdff2;--yellow:#fff1a8;--green:#d4efcc;--paper:#fff;--blue:#1f5fc4;--red:#e0383e;--red-d:#b9262c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a2b}}
+:root[data-theme=light]{color-scheme:light;--bg:#fff}:root[data-theme=dark]{color-scheme:dark;--bg:#101a2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sheet{margin:10px;padding:12px;border-radius:10px}
+.paper{background:var(--paper);border-radius:6px;padding:24px 18px 26px}
+.pink{background:var(--pink)}.yellow{background:var(--yellow)}.green{background:var(--green)}.sky{background:var(--sky)}
+/* portada */
+.cover{position:relative;text-align:center;overflow:hidden;padding:14px 16px 0}
+.sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sparkles span{position:absolute;font-size:clamp(14px,3vw,20px);opacity:0;animation:sparkle 5s ease-in-out infinite}
+.sparkles span:nth-child(1){left:14%;top:12%;animation-delay:.2s}
+.sparkles span:nth-child(2){left:82%;top:18%;animation-delay:1.6s}
+.sparkles span:nth-child(3){left:68%;top:8%;animation-delay:3s}
+.sparkles span:nth-child(4){left:28%;top:28%;animation-delay:2.2s}
+.choo{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.choo span{position:absolute;font-size:clamp(14px,3.2vw,20px);opacity:0;animation:choochoo 3.2s ease-out infinite}
+.choo span:nth-child(1){left:6%;top:6%;animation-delay:0s}
+.choo span:nth-child(2){left:13%;top:2%;animation-delay:1.05s}
+.choo span:nth-child(3){left:9%;top:10%;animation-delay:2.1s}
+.top{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font-size:14px;font-weight:800;color:var(--blue);text-align:left;margin:0}
+.top .uni{display:none}
+.sun{display:block;width:clamp(112px,24vw,190px);margin:4px auto -6px;animation:bob 6s ease-in-out infinite}
+.title{position:relative;display:inline-block;padding:16px clamp(26px,6vw,64px) 20px}
+.title svg{position:absolute;inset:0;width:100%;height:100%}
+h1{position:relative;margin:0;font-weight:400}
+.script{display:block;font-family:Pacifico,"Brush Script MT",cursive;font-size:clamp(40px,10vw,66px);line-height:1.3;color:var(--ink)}
+.title .sub{display:block;font:900 clamp(19px,4.6vw,30px)/1.2 Nunito,sans-serif;color:var(--blue);text-wrap:balance}
+.lead{max-width:33em;margin:12px auto 16px;color:var(--muted);font-size:16px;text-wrap:balance}
+.stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:760px;margin:0 auto}
+.stations a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 9px;background:#fff;border-radius:16px;text-decoration:none;color:var(--ink);box-shadow:0 2px 0 rgba(31,36,51,.07),0 10px 22px -12px rgba(31,95,196,.45);transition:transform .2s,box-shadow .2s}
+.stations a:hover{transform:translateY(-3px);box-shadow:0 4px 0 rgba(31,36,51,.08),0 16px 26px -12px rgba(31,95,196,.55)}
+.stations a:active{transform:translateY(-1px) scale(.98)}
+.stations .lbl{display:flex;flex-direction:column;align-items:center}
+.stations b{font-weight:800;font-size:15px;line-height:1.25}
+.stations small{font-size:13px;line-height:1.3;color:var(--muted);font-weight:600}
+.train-wrap{position:relative;width:calc(100% + 32px);max-width:none;margin:14px -16px 0}
+.train{display:block;width:100%;animation:chug 2.6s ease-in-out infinite}
+.num{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;flex:none}
+.num svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .25s ease}
+.stations a:hover .num svg{transform:scale(1.12) rotate(-6deg)}
+.stations .num::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:radial-gradient(circle,rgba(255,203,47,.55),rgba(255,203,47,0) 70%);opacity:0;animation:twinkle 2.8s ease-in-out infinite}
+.stations a:nth-child(1) .num::before{animation-delay:0s}
+.stations a:nth-child(2) .num::before{animation-delay:.6s}
+.stations a:nth-child(3) .num::before{animation-delay:1.2s}
+.num b{position:relative;font:900 17px/1 Nunito,sans-serif;color:#5a3c00;margin-top:3px}
+/* hojas */
+h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:400 clamp(28px,6vw,40px)/1.3 Pacifico,"Brush Script MT",cursive;text-wrap:balance}
+.paper p{margin:0 0 12px;max-width:60ch}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;border:0;font:800 16px/1.2 Nunito,sans-serif;text-decoration:none;cursor:pointer;color:#fff;transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{box-shadow:0 8px 18px -8px rgba(31,36,51,.4)}
+.btn:active{transform:scale(.97)}
+.red{background:var(--red)}.red:hover{background:var(--red-d)}
+.blue{background:var(--blue)}.blue:hover{background:#174a9a}
+.ghost{background:#fff;color:var(--ink);border:2px solid #dde3ee;box-shadow:none}
+.ghost:hover{background:#f4f6fa;border-color:#c7cfdf}
+.actions{margin:16px 0 4px;display:flex;flex-wrap:wrap;gap:12px}
+.media{margin-top:18px}
+.frame{position:relative;display:block;border-radius:14px;overflow:hidden}
+/* cápsula / video */
+.video-card{border-radius:14px;overflow:hidden;background:#fff;border:2px solid #f6c9e3}
+.video-frame{position:relative;display:block;background:#0d1220}
+.video-frame img{display:block;width:100%}
+.play-btn{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(10,14,24,.08);cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.play-btn:hover{background:rgba(10,14,24,.18)}
+.play-btn svg{width:clamp(64px,15vw,92px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.28));transition:transform .2s}
+.play-btn:hover svg{transform:scale(1.08)}
+.play-btn:active svg{transform:scale(.98)}
+.video-frame.is-video{aspect-ratio:16/9}
+.video-frame.is-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .45s ease}
+.video-frame.is-video iframe.loaded{opacity:1}
+.cap{display:block;padding:12px 16px 14px;border-top:2px solid #fbe1ef;font-weight:800;font-size:16px;line-height:1.3}
+.cap small{display:block;font-weight:600;font-size:14px;color:var(--muted)}
+.inc{list-style:none;padding:0;margin:4px 0 0}
+.inc li{position:relative;padding-left:22px;margin:4px 0}
+.inc li::before{content:"";position:absolute;left:2px;top:.55em;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.inc li:nth-child(1){--c:#e0383e}.inc li:nth-child(2){--c:#ffc21a}.inc li:nth-child(3){--c:#1f5fc4}.inc li:nth-child(4){--c:#3fae5a}.inc li:nth-child(5){--c:#e65aa6}
+.figbtn{display:block;width:100%;padding:0;border:2px solid #f2dc72;border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;transition:box-shadow .2s,transform .2s}
+.figbtn img{display:block;width:100%;transition:transform .35s ease}
+.figbtn:hover{box-shadow:0 12px 26px -14px rgba(31,36,51,.5)}
+.figbtn:hover img{transform:scale(1.02)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.toc button{flex:none;min-height:44px;padding:0 15px;border-radius:999px;border:2px solid #b9e1ae;background:#f3fbf1;color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
+.toc button:hover{background:#e3f5de}
+.toc button:active{transform:scale(.96)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 2px 10px;border-radius:8px}
+.track::-webkit-scrollbar{display:none}
+.pg{flex:0 0 86%;scroll-snap-align:start;margin:0;animation:pgfloat 3.6s ease-in-out infinite}
+.pg:nth-child(4n+1){animation-delay:0s}
+.pg:nth-child(4n+2){animation-delay:.3s}
+.pg:nth-child(4n+3){animation-delay:.6s}
+.pg:nth-child(4n+4){animation-delay:.9s}
+.pg button{display:block;width:100%;padding:0;border:0;background:#fff;border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 20px -8px rgba(31,36,51,.3);transition:transform .2s,box-shadow .2s}
+.pg button:hover{transform:translateY(-6px);box-shadow:0 1px 0 rgba(0,0,0,.05),0 14px 26px -10px rgba(31,36,51,.4)}
+.pg img{display:block;width:100%;aspect-ratio:1056/1492}
+.bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px}
+.round{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid #9ccf8f;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,transform .15s}
+.round:hover:not(:disabled){background:#eafbe4}
+.round:active:not(:disabled){transform:scale(.92)}
+.round svg{width:22px;height:22px}
+.round:disabled{opacity:.35;cursor:default}
+#count{font-weight:800;min-width:12ch;text-align:center;font-variant-numeric:tabular-nums}
+.center{text-align:center;margin:8px auto 0!important}
+.dl-note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.back{text-align:center;padding:30px 20px 26px}
+.back .script{font-size:clamp(30px,6vw,40px);margin-bottom:6px}
+.back p{max-width:44em;margin:0 auto 10px}
+.back .meta{font-size:15px;color:var(--muted)}
+.up{display:inline-block;margin-top:8px;color:var(--blue);font-weight:800;transition:transform .15s}
+.up:hover{transform:translateY(-2px)}
+@media (max-width:350px){
+  .stations{grid-template-columns:minmax(0,1fr)}
+  .stations a{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 14px}
+  .stations .lbl{flex-direction:row;align-items:baseline;gap:8px}
+}
+@media (min-width:700px){
+  .sheet{width:calc(100% - 48px);max-width:1100px;margin:24px auto;padding:26px}
+  .cover{padding:22px 28px 0}
+  .top .uni{display:inline}
+  .train-wrap{width:calc(100% + 56px);margin:20px -28px 0}
+  .lead{font-size:18px;margin:14px auto 20px}
+  .stations{gap:14px}
+  .stations a{flex-direction:row;justify-content:center;gap:12px;padding:14px 12px}
+  .stations .lbl{align-items:flex-start;text-align:left}
+  .stations b{font-size:17px}
+  .paper{padding:40px 44px 42px}
+  .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+  .two .media{margin-top:0}
+  .flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
+  .flip .copy{order:2;position:sticky;top:24px}
+  .pg{flex-basis:calc(50% - 7px)}
+  .back{padding:40px}
+}
+/* animaciones de entrada */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes chug{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-3px) rotate(-.4deg)}75%{transform:translateY(-1px) rotate(.4deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.75)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes sparkle{0%,100%{opacity:0;transform:translateY(6px) scale(.8) rotate(0deg)}50%{opacity:.9;transform:translateY(-10px) scale(1) rotate(12deg)}}
+@keyframes choochoo{0%{opacity:0;transform:translate(0,0) scale(.8)}15%{opacity:.9}100%{opacity:0;transform:translate(-14px,-30px) scale(1.15)}}
+@keyframes pgfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .sun,.train,.pg,.sparkles span,.choo span,.stations .num::before{animation:none}
+  .btn,.figbtn,.pg button,.stations a,.round,.toc button{transition:none}
+}
+/* visor ampliado */
+.viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#0d1220;color:#fff;opacity:0;transition:opacity .25s ease}
+.viewer[hidden]{display:none}
+.viewer.show{opacity:1}
+.v-top,.v-nav{display:flex;align-items:center;gap:8px;padding:10px 12px;flex:none}
+.v-top p{flex:1;margin:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-nav{justify-content:space-between}
+.v-nav[hidden]{display:none}
+.v-btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 15px Nunito,sans-serif;cursor:pointer;transition:background .2s}
+.v-btn:hover{background:rgba(255,255,255,.26)}
+.v-btn:disabled{opacity:.35;cursor:default}
+.v-stage{flex:1;display:flex;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.v-stage img{flex:none;margin:auto;max-width:calc(100% - 16px);max-height:calc(100% - 16px);background:#fff;border-radius:4px;cursor:zoom-in}
+.v-stage.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+#v-count{font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="star" viewBox="0 0 48 48">
+    <path d="M24 5L30.2 16.5 43 18.8 34 28.2 35.8 41.2 24 35.5 12.2 41.2 14 28.2 5 18.8 17.8 16.5Z" fill="#ffcb2f" stroke="#e2a000" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M24 5L30.2 16.5 43 18.8 34 28.2 35.8 41.2 24 35.5 12.2 41.2 14 28.2 5 18.8 17.8 16.5Z" transform="translate(24 25) scale(.72) translate(-24 -25)" fill="none" stroke="#fff" stroke-width="1.7" stroke-dasharray="2.6 2.4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="zoomin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#e0383e"/><path d="M26 20.5L45 32 26 43.5Z" fill="#fff"/></symbol>
+</svg>
+
+<main id="main">
+  <header class="sheet sky cover" id="inicio">
+    <div class="sparkles" aria-hidden="true"><span>✨</span><span>⭐</span><span>✨</span><span>🎵</span></div>
+    <p class="top"><span>Proyecto de Aprendizaje y Servicio · 2026</span><span class="uni">Universidad Católica Silva Henríquez</span></p>
+    <img class="sun" src="img/sol.webp" width="1032" height="600" alt="">
+    <div class="title">
+      <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10 6C4 7 3 14 8 17 2 20 2 28 8 31 2 34 2 42 8 45 3 49 6 55 12 54 30 57 70 57 88 54 95 55 98 49 92 45 98 42 98 34 92 31 98 28 98 20 92 17 97 14 96 7 90 6 70 3 30 3 10 6Z" fill="#fff"/></svg>
+      <h1><span class="script">Aprendo jugando</span><span class="sub">Circuito de motricidad gruesa</span></h1>
+    </div>
+    <p class="lead reveal">Los materiales de nuestro proyecto, reunidos para el equipo educativo de la Sala Cuna y Jardín Infantil Semillitas de Amor, Lo Prado.</p>
+    <nav class="stations reveal" data-stagger aria-label="Materiales">
+      <a href="#capsula"><span class="num" aria-hidden="true"><svg><use href="#star"/></svg><b>1</b></span><span class="lbl"><b>Cápsula</b><small>Video</small></span></a>
+      <a href="#infografia"><span class="num" aria-hidden="true"><svg><use href="#star"/></svg><b>2</b></span><span class="lbl"><b>Infografía</b><small>Resumen</small></span></a>
+      <a href="#cuadernillo"><span class="num" aria-hidden="true"><svg><use href="#star"/></svg><b>3</b></span><span class="lbl"><b>Cuadernillo</b><small>Manual</small></span></a>
+    </nav>
+    <div class="train-wrap">
+      <img class="train" src="img/tren.webp" width="2110" height="950" alt="Ilustración de la portada: un tren con niños y niñas sonrientes recorre un cerro con flores">
+      <div class="choo" aria-hidden="true"><span>💨</span><span>🎵</span><span>✨</span></div>
+    </div>
+  </header>
+
+  <section class="sheet pink" id="capsula" aria-labelledby="h-capsula">
+    <div class="paper two reveal">
+      <div class="copy">
+        <h2 id="h-capsula"><span class="num" aria-hidden="true"><svg><use href="#star"/></svg><b>1</b></span>Cápsula audiovisual</h2>
+        <p>Conoce en video el circuito de motricidad gruesa que preparamos para la sala cuna.</p>
+        <div class="actions"><a class="btn red" href="https://youtu.be/6tmh5wzNNgg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Ver en YouTube</a></div>
+        <p class="note">Toca la imagen para reproducir el video aquí mismo, o ábrelo directo en YouTube.</p>
+      </div>
+      <div class="video-card media">
+        <div class="video-frame" id="video-frame">
+          <img src="img/video.webp" width="936" height="632" alt="">
+          <button type="button" class="play-btn" id="play-btn" aria-label="Reproducir el video: Aprendo jugando, circuito de motricidad gruesa">
+            <svg aria-hidden="true"><use href="#play"/></svg>
+          </button>
+        </div>
+        <p class="cap">Aprendo jugando: circuito de motricidad gruesa<small>Cápsula audiovisual del proyecto</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet yellow" id="infografia" aria-labelledby="h-info">
+    <div class="paper two flip reveal">
+      <div class="copy">
+        <h2 id="h-info"><span class="num" aria-hidden="true"><svg><use href="#star"/></svg><b>2</b></span>Infografía</h2>
+        <p>El proyecto en una sola página. Incluye:</p>
+        <ul class="inc reveal" data-stagger>
+          <li>Contexto, objetivo y justificación</li>
+          <li>Las tres estaciones del circuito</li>
+          <li>Valores inclusivos</li>
+          <li>Barreras (BAP) y respuestas</li>
+          <li>Recursos y aportes</li>
+        </ul>
+        <div class="actions">
+          <button type="button" class="btn blue" id="info-open"><svg aria-hidden="true"><use href="#zoomin"/></svg>Ver en grande</button>
+          <a class="btn ghost" href="descargas/infografia-aprendo-jugando.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Descargar PDF</a>
+        </div>
+        <p class="note">También puedes tocar la imagen para acercarla.</p>
+      </div>
+      <button type="button" class="figbtn media" id="info-img" aria-label="Ver la infografía en grande"><img src="img/infografia.webp" width="1200" height="1800" alt="Infografía Aprendo jugando: circuito de motricidad gruesa"></button>
+    </div>
+  </section>
+
+  <section class="sheet green" id="cuadernillo" aria-labelledby="h-cuad">
+    <div class="paper reveal">
+      <h2 id="h-cuad"><span class="num" aria-hidden="true"><svg><use href="#star"/></svg><b>3</b></span>Cuadernillo</h2>
+      <p>El manual del circuito: los materiales, sugerencias de uso para cada uno, el paso a paso de la experiencia y recomendaciones de seguridad.</p>
+      <nav class="toc" aria-label="Ir a una parte del cuadernillo">
+        <button type="button" data-go="1">Portada</button>
+        <button type="button" data-go="3">Materiales</button>
+        <button type="button" data-go="5">Túnel</button>
+        <button type="button" data-go="7">Huellitas</button>
+        <button type="button" data-go="9">Conos</button>
+        <button type="button" data-go="11">Nuestra propuesta</button>
+        <button type="button" data-go="14">Paso a paso</button>
+        <button type="button" data-go="18">Seguridad</button>
+      </nav>
+      <div class="track" id="track" tabindex="0" role="region" aria-label="Páginas del cuadernillo">
+        <figure class="pg"><button type="button"><img src="img/c01.webp" width="1056" height="1492" alt="Página 1: Portada"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c02.webp" width="1056" height="1492" alt="Página 2: Presentación"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c03.webp" width="1056" height="1492" loading="lazy" alt="Página 3: Materiales"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c04.webp" width="1056" height="1492" loading="lazy" alt="Página 4: Sugerencias de uso de los materiales"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c05.webp" width="1056" height="1492" loading="lazy" alt="Página 5: Túnel de exploración"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c06.webp" width="1056" height="1492" loading="lazy" alt="Página 6: Sugerencias para el túnel"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c07.webp" width="1056" height="1492" loading="lazy" alt="Página 7: Huellitas multisensoriales"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c08.webp" width="1056" height="1492" loading="lazy" alt="Página 8: Sugerencias para las huellitas"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c09.webp" width="1056" height="1492" loading="lazy" alt="Página 9: Conos tipo lentejas"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c10.webp" width="1056" height="1492" loading="lazy" alt="Página 10: Sugerencias para los conos"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c11.webp" width="1056" height="1492" loading="lazy" alt="Página 11: Nuestra propuesta"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c12.webp" width="1056" height="1492" loading="lazy" alt="Página 12: La experiencia"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c13.webp" width="1056" height="1492" loading="lazy" alt="Página 13: Objetivo de aprendizaje y habilidades"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c14.webp" width="1056" height="1492" loading="lazy" alt="Página 14: Preparación y bienvenida"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c15.webp" width="1056" height="1492" loading="lazy" alt="Página 15: Estación 1, Busquemos los colores"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c16.webp" width="1056" height="1492" loading="lazy" alt="Página 16: Estación 2, Vamos por el caminito"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c17.webp" width="1056" height="1492" loading="lazy" alt="Página 17: Estación 3, Huellitas multisensoriales"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c18.webp" width="1056" height="1492" loading="lazy" alt="Página 18: Cierre y recomendaciones de seguridad"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c19.webp" width="1056" height="1492" loading="lazy" alt="Página 19: ¡Gracias!"></button></figure>
+        <figure class="pg"><button type="button"><img src="img/c20.webp" width="1056" height="1492" loading="lazy" alt="Página 20: Contraportada"></button></figure>
+      </div>
+      <div class="bar">
+        <button type="button" class="round" id="prev" aria-label="Página anterior"><svg style="transform:scaleX(-1)" aria-hidden="true"><use href="#chev"/></svg></button>
+        <span id="count" aria-live="polite">Página 1 de 20</span>
+        <button type="button" class="round" id="next" aria-label="Página siguiente"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+      </div>
+      <p class="note center">Desliza para pasar las páginas y toca una para leerla en grande.</p>
+      <div class="actions center" style="justify-content:center">
+        <a class="btn ghost" href="descargas/cuadernillo-semillitas-de-amor.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Descargar para imprimir (PDF)</a>
+      </div>
+      <p class="dl-note center">Tamaño carta, doble cara, para armar como folleto.</p>
+    </div>
+  </section>
+
+  <footer class="sheet sky back reveal">
+    <p class="script">Con mucho cariño</p>
+    <p>Proyecto de Aprendizaje y Servicio de Francisca Arriagada, Constanza Donoso, Isidora Vilches, Fernanda Pérez y Millaray Hernández, estudiantes de cuarto año de Pedagogía en Educación Diferencial de la Universidad Católica Silva Henríquez.</p>
+    <p class="meta">Docente: Viviana Parra · Sala Cuna y Jardín Infantil Semillitas de Amor, Lo Prado · 2026</p>
+    <a class="up" href="#inicio">Volver al inicio</a>
+  </footer>
+</main>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+  <div class="v-top">
+    <p id="v-title"></p>
+    <button type="button" class="v-btn" id="v-zoom" aria-pressed="false">Acercar</button>
+    <button type="button" class="v-btn" id="v-close">Cerrar</button>
+  </div>
+  <div class="v-stage" id="v-stage"><img id="v-img" alt=""></div>
+  <div class="v-nav" id="v-nav">
+    <button type="button" class="v-btn" id="v-prev">Anterior</button>
+    <span id="v-count"></span>
+    <button type="button" class="v-btn" id="v-next">Siguiente</button>
+  </div>
+</div>
+
+<script>
+{
+  const $ = s => document.getElementById(s);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- animaciones de entrada al hacer scroll ---- */
+  document.querySelectorAll('[data-stagger]').forEach(group => {
+    Array.from(group.children).forEach((child, i) => { child.style.transitionDelay = (i * 70) + 'ms'; });
+  });
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduce.matches || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /* ---- cápsula: cargar el video al tocar ---- */
+  const videoFrame = $('video-frame'), playBtn = $('play-btn');
+  const videoFrameHTML = videoFrame.innerHTML;
+  function fallbackToPoster() {
+    videoFrame.classList.remove('is-video');
+    videoFrame.innerHTML = videoFrameHTML;
+    $('play-btn').addEventListener('click', loadVideo);
+    const note = document.createElement('p');
+    note.className = 'note';
+    note.style.margin = '8px 0 0';
+    note.textContent = 'No pudimos cargar el video aquí. Ábrelo en YouTube con el botón de arriba.';
+    videoFrame.insertAdjacentElement('afterend', note);
+  }
+  function loadVideo() {
+    const origin = location.origin && location.origin !== 'null' ? '&origin=' + encodeURIComponent(location.origin) : '';
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/6tmh5wzNNgg?autoplay=1&rel=0&enablejsapi=1' + origin;
+    iframe.title = 'Aprendo jugando: circuito de motricidad gruesa';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    iframe.addEventListener('load', () => iframe.classList.add('loaded'));
+    videoFrame.classList.add('is-video');
+    videoFrame.innerHTML = '';
+    videoFrame.appendChild(iframe);
+    window.addEventListener('message', function onMsg(e) {
+      if (!/(^|\.)youtube\.com$/.test(e.origin.replace(/^https?:\/\//, ''))) return;
+      let data;
+      try { data = JSON.parse(e.data); } catch (err) { return; }
+      if (data.event === 'onError') {
+        window.removeEventListener('message', onMsg);
+        fallbackToPoster();
+      }
+    });
+  }
+  playBtn.addEventListener('click', loadVideo);
+
+  /* ---- cuadernillo: páginas deslizables ---- */
+  const track = $('track'), count = $('count'), prev = $('prev'), next = $('next');
+  const figs = Array.from(track.children);
+  const N = figs.length;
+  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+  const step = () => figs[0].getBoundingClientRect().width + gap();
+  const per = () => Math.max(1, Math.round((track.clientWidth + gap()) / step()));
+  const cur = () => Math.min(N - 1, Math.round(track.scrollLeft / step()));
+  function go(i) {
+    i = Math.max(0, Math.min(N - per(), i));
+    track.scrollTo({ left: i * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
+  }
+  function update() {
+    const p = per();
+    let i = cur();
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) i = N - p;
+    count.textContent = p > 1 ? 'Páginas ' + (i + 1) + ' y ' + Math.min(N, i + p) + ' de ' + N : 'Página ' + (i + 1) + ' de ' + N;
+    prev.disabled = i <= 0;
+    next.disabled = i + p >= N;
+  }
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  prev.addEventListener('click', () => go(cur() - per()));
+  next.addEventListener('click', () => go(cur() + per()));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+  });
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go - 1)));
+  const trackObserver = new ResizeObserver(update);
+  trackObserver.observe(track);
+  update();
+
+  /* ---- visor ampliado ---- */
+  const viewer = $('viewer'), stage = $('v-stage'), vimg = $('v-img'), vtitle = $('v-title');
+  const vzoom = $('v-zoom'), vclose = $('v-close'), vnav = $('v-nav'), vprev = $('v-prev'), vnext = $('v-next'), vcount = $('v-count');
+  const main = $('main');
+  const PAGES = figs.map(f => { const im = f.querySelector('img'); return { src: im.getAttribute('src'), title: im.alt }; });
+  const INFO = [{ src: 'img/infografia-full.webp', title: 'Infografía: Aprendo jugando' }];
+  let list = PAGES, at = 0, zoomed = false, opener = null;
+
+  function fitWidth() {
+    const r = Math.min((stage.clientWidth - 16) / vimg.naturalWidth, (stage.clientHeight - 16) / vimg.naturalHeight, 1);
+    return vimg.naturalWidth * r;
+  }
+  function setZoom(on, fx, fy) {
+    if (on && !vimg.naturalWidth) return;
+    zoomed = on;
+    stage.classList.toggle('zoom', on);
+    vzoom.textContent = on ? 'Alejar' : 'Acercar';
+    vzoom.setAttribute('aria-pressed', String(on));
+    if (on) {
+      const fw = fitWidth();
+      const w = Math.max(fw * 1.5, Math.min(fw * 2.5, vimg.naturalWidth));
+      vimg.style.width = w + 'px';
+      const h = w * vimg.naturalHeight / vimg.naturalWidth;
+      stage.scrollLeft = (fx == null ? 0.5 : fx) * w - stage.clientWidth / 2;
+      stage.scrollTop = (fy == null ? 0.25 : fy) * h - stage.clientHeight / 2;
+    } else {
+      vimg.style.width = '';
+      stage.scrollLeft = 0;
+      stage.scrollTop = 0;
+    }
+  }
+  function show() {
+    const it = list[at];
+    setZoom(false);
+    vimg.src = it.src;
+    vimg.alt = it.title;
+    vtitle.textContent = it.title;
+    vnav.hidden = list.length < 2;
+    vcount.textContent = (at + 1) + ' de ' + list.length;
+    vprev.disabled = at === 0;
+    vnext.disabled = at === list.length - 1;
+  }
+  function open(l, i, from) {
+    list = l; at = i; opener = from;
+    viewer.hidden = false;
+    document.documentElement.classList.add('lock');
+    main.inert = true;
+    show();
+    requestAnimationFrame(() => viewer.classList.add('show'));
+    vclose.focus();
+  }
+  function close() {
+    viewer.classList.remove('show');
+    const done = () => {
+      viewer.hidden = true;
+      document.documentElement.classList.remove('lock');
+      main.inert = false;
+      vimg.removeAttribute('src');
+    };
+    if (reduce.matches) done();
+    else setTimeout(done, 250);
+    if (list === PAGES) {
+      track.scrollTo({ left: Math.max(0, Math.min(N - per(), at)) * step() });
+      const b = figs[at].querySelector('button');
+      if (b) b.focus({ preventScroll: true });
+    } else if (opener) {
+      opener.focus({ preventScroll: true });
+    }
+  }
+  function move(d) {
+    const j = at + d;
+    if (j < 0 || j >= list.length) return;
+    at = j;
+    show();
+  }
+
+  figs.forEach((f, i) => f.querySelector('button').addEventListener('click', e => open(PAGES, i, e.currentTarget)));
+  $('info-open').addEventListener('click', e => open(INFO, 0, e.currentTarget));
+  $('info-img').addEventListener('click', e => open(INFO, 0, e.currentTarget));
+  vclose.addEventListener('click', close);
+  vprev.addEventListener('click', () => move(-1));
+  vnext.addEventListener('click', () => move(1));
+  vzoom.addEventListener('click', () => setZoom(!zoomed));
+  vimg.addEventListener('click', e => {
+    if (zoomed) { setZoom(false); return; }
+    const r = vimg.getBoundingClientRect();
+    setZoom(true, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  document.addEventListener('keydown', e => {
+    if (viewer.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (!zoomed && e.key === 'ArrowRight') move(1);
+    else if (!zoomed && e.key === 'ArrowLeft') move(-1);
+  });
+  let sx = null, sy = 0;
+  stage.addEventListener('touchstart', e => {
+    if (zoomed || e.touches.length !== 1) { sx = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (sx === null || zoomed) return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dy) < 60) move(dx < 0 ? 1 : -1);
+  }, { passive: true });
+}
+</script>
+</body>
+</html>
